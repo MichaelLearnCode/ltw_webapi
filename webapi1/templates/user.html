@@ -1,0 +1,132 @@
+{% extends "base.html" %} {% block content %}
+<div class="max-w-5xl mx-auto">
+  <div class="bg-white p-6 rounded-lg shadow mb-6">
+    <h3 id="form-title" class="text-xl font-bold mb-4 text-primary">
+      Thêm Người dùng mới
+    </h3>
+    <form
+      id="user-form"
+      action="{{ url_for('user_bp.add') }}"
+      method="POST"
+      class="flex gap-4 items-end"
+    >
+      <div class="flex-1">
+        <label class="block text-sm font-medium text-gray-700 mb-1"
+          >Họ và Tên</label
+        >
+        <input
+          type="text"
+          name="name"
+          id="input-name"
+          required
+          class="w-full border border-gray-300 rounded px-3 py-2"
+        />
+      </div>
+      <div class="flex-1">
+        <label class="block text-sm font-medium text-gray-700 mb-1"
+          >Vai trò</label
+        >
+        <select
+          name="role"
+          id="input-role"
+          class="w-full border border-gray-300 rounded px-3 py-2 bg-white"
+        >
+          <option value="Người dùng">Người dùng</option>
+          <option value="Quản trị viên">Quản trị viên</option>
+        </select>
+      </div>
+      <div class="flex gap-2">
+        <button
+          type="submit"
+          class="bg-primary text-white px-6 py-2 rounded font-medium"
+        >
+          Lưu
+        </button>
+        <button
+          type="button"
+          onclick="resetForm()"
+          class="bg-gray-200 text-gray-700 px-4 py-2 rounded font-medium"
+        >
+          Hủy
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="flex justify-between items-center mb-6">
+    <h2 class="text-2xl font-bold text-gray-800">
+      <i class="ph ph-users-three mr-2"></i>Quản lý Thành viên
+    </h2>
+  </div>
+
+  <div
+    class="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-200"
+  >
+    <table class="w-full text-left border-collapse">
+      <thead class="bg-gray-50 border-b border-gray-200">
+        <tr>
+          <th class="px-6 py-4 text-sm font-semibold text-gray-600">ID</th>
+          <th class="px-6 py-4 text-sm font-semibold text-gray-600">
+            Họ và Tên
+          </th>
+          <th class="px-6 py-4 text-sm font-semibold text-gray-600">Vai trò</th>
+          <th class="px-6 py-4 text-sm font-semibold text-gray-600 text-right">
+            Thao tác
+          </th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-100">
+        {% for user in users %}
+        <tr class="hover:bg-blue-50/50 transition-colors group">
+          <td class="px-6 py-4 text-sm text-gray-500">#{{ user.id }}</td>
+          <td class="px-6 py-4 font-medium text-gray-800">{{ user.name }}</td>
+          <td class="px-6 py-4">{{ user.role }}</td>
+          <td class="px-6 py-4 text-right">
+            <div
+              class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity"
+            >
+              <button
+                onclick="editItem({{ user.id }}, '{{ user.name }}', '{{ user.role }}')"
+                class="p-1 text-blue-600 hover:bg-blue-100 rounded"
+              >
+                <i class="ph ph-pencil-simple text-lg"></i>
+              </button>
+              <form
+                action="{{ url_for('user_bp.delete', id=user.id) }}"
+                method="POST"
+                onsubmit="return confirm('Xóa người dùng này?');"
+                class="inline"
+              >
+                <button
+                  type="submit"
+                  class="p-1 text-red-600 hover:bg-red-100 rounded"
+                >
+                  <i class="ph ph-trash text-lg"></i>
+                </button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  function editItem(id, name, role) {
+    document.getElementById("form-title").innerText = "Sửa Người dùng #" + id;
+    document.getElementById("input-name").value = name;
+    document.getElementById("input-role").value = role;
+    document.getElementById("user-form").action = "/users/edit/" + id;
+  }
+
+  function resetForm() {
+    document.getElementById("form-title").innerText = "Thêm Người dùng mới";
+    document.getElementById("input-name").value = "";
+    document.getElementById("input-role").value = "Người dùng";
+    document.getElementById("user-form").action =
+      "{{ url_for('user_bp.add') }}";
+  }
+</script>
+{% endblock %}

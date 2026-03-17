@@ -1,0 +1,20 @@
+services:
+  webapi1:
+    build: ./webapi1
+    container_name: frontend_web
+    ports:
+      - "8038:5000"
+    volumes:
+      - ./webapi1:/app
+    environment:
+      - FLASK_DEBUG=1
+
+  webapi2: # Backend
+    build: ./webapi2
+    container_name: backend_api
+    ports:
+      - "8039:5000"
+    volumes:
+      - ./webapi2:/app
+    environment:
+      - FLASK_DEBUG=1

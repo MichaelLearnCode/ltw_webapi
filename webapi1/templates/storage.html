@@ -1,0 +1,118 @@
+{% extends "base.html" %} {% block content %}
+<div class="max-w-4xl mx-auto">
+  <div class="bg-white p-6 rounded-lg shadow mb-6">
+    <h3 id="form-title" class="text-xl font-bold mb-4 text-primary">
+      Thêm Laptop mới
+    </h3>
+    <form
+      id="storage-form"
+      action="{{ url_for('storage_bp.add') }}"
+      method="POST"
+      class="flex gap-4 items-end"
+    >
+      <div class="flex-1">
+        <label class="block text-sm font-medium text-gray-700 mb-1"
+          >Tên Laptop</label
+        >
+        <input
+          type="text"
+          name="name"
+          id="input-name"
+          required
+          class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-primary"
+        />
+      </div>
+      <div class="flex-1">
+        <label class="block text-sm font-medium text-gray-700 mb-1"
+          >Cấu hình</label
+        >
+        <input
+          type="text"
+          name="specs"
+          id="input-specs"
+          required
+          class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-primary"
+        />
+      </div>
+      <div class="flex gap-2">
+        <button
+          type="submit"
+          class="bg-primary text-white px-6 py-2 rounded hover:bg-primary-700 transition font-medium"
+        >
+          Lưu
+        </button>
+        <button
+          type="button"
+          onclick="resetForm()"
+          class="bg-gray-200 text-gray-700 px-4 py-2 rounded hover:bg-gray-300 transition font-medium"
+        >
+          Hủy
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="bg-white p-6 rounded-lg shadow">
+    <h2 class="text-2xl font-bold mb-4 border-b pb-2">Kho Laptop</h2>
+    <div class="grid gap-4">
+      {% for item in laptops %}
+      <div
+        class="p-4 border rounded-lg bg-gray-50 flex justify-between items-center group"
+      >
+        <div>
+          <h3 class="font-bold text-lg">{{ item.name }}</h3>
+          <p class="text-sm text-gray-600">{{ item.specs }}</p>
+          <span class="text-xs text-primary font-bold mt-1 inline-block"
+            >Mã: SP{{ item.id }}</span
+          >
+        </div>
+
+        <div
+          class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity"
+        >
+          <button
+            onclick="editItem({{ item.id }}, '{{ item.name }}', '{{ item.specs }}')"
+            class="p-2 text-blue-600 hover:bg-blue-100 rounded"
+          >
+            <i class="ph ph-pencil-simple text-xl"></i>
+          </button>
+          <form
+            action="{{ url_for('storage_bp.delete', id=item.id) }}"
+            method="POST"
+            onsubmit="return confirm('Bạn có chắc muốn xóa?');"
+          >
+            <button
+              type="submit"
+              class="p-2 text-red-600 hover:bg-red-100 rounded"
+            >
+              <i class="ph ph-trash text-xl"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+      {% else %}
+      <p class="text-gray-500">Không có dữ liệu.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<script>
+  function editItem(id, name, specs) {
+    document.getElementById("form-title").innerText =
+      "Sửa thông tin Laptop #" + id;
+    document.getElementById("input-name").value = name;
+    document.getElementById("input-specs").value = specs;
+    // Chuyển action của form sang sửa
+    document.getElementById("storage-form").action = "/storages/edit/" + id;
+  }
+
+  function resetForm() {
+    document.getElementById("form-title").innerText = "Thêm Laptop mới";
+    document.getElementById("input-name").value = "";
+    document.getElementById("input-specs").value = "";
+    document.getElementById("storage-form").action =
+      "{{ url_for('storage_bp.add') }}";
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,32 @@
+# Python rác
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+build/
+dist/
+
+# Database (Cực kỳ quan trọng để tránh ghi đè dữ liệu của nhau)
+*.db
+*.sqlite3
+
+# Môi trường và Bí mật (Secrets)
+.env
+.flaskenv
+
+# Docker logs và IDs
+.docker/
+*.log
+docker-compose.override.yml
+
+# IDE - Editor (VS Code, PyCharm)
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Hệ điều hành
+.DS_Store
+Thumbs.db
